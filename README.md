@@ -59,3 +59,20 @@ Localized READMEs
     <a href="https://github.com/BTF-SCPSL/CustomHint/blob/master/READMEs/CN.md">中文（简体）</a>
   </div>
 </div>
+
+## 1.7.0-beta.1 · SCP:SL 15 Public Beta
+
+Use EXILED 10.0.0-beta1 with LabAPI 2 and the [BTF build of HintServiceMeow 6](https://github.com/BTF-SCPSL/HintServiceMeow/releases/tag/btf-6.0.0-beta.1-exiled10).
+Stop the server, back up the previous plugins and remove duplicate HSM copies.
+Extract [dependencies.zip](dist/dependencies.zip) into `EXILED/Plugins/` and place [CustomHint.dll](dist/CustomHint.dll) there.
+The archive contains `HintServiceMeow.dll` and `dependencies/Newtonsoft.Json.dll`.
+Restart and check the HUD toggle in Server Specific Settings.
+
+To build from the repository root with Python 3 and .NET SDK 8, run
+
+```sh
+python3 restore_refs.py
+dotnet build CustomHint.sln -c Release
+```
+
+The output is `CustomHint/Release/CustomHint.dll`. The restore script checks SHA-256 hashes of the pinned server references.

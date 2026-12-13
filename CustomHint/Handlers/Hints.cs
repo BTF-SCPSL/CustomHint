@@ -184,7 +184,6 @@ namespace CustomHint.Handlers
                 Log.Debug($"Removed all active hints for {player.Nickname}.");
             }
 
-            playerDisplay.ClearHint();
         }
 
         private HintSyncSpeed GetSyncSpeed()

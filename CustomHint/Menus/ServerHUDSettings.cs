@@ -11,6 +11,7 @@ namespace CustomHint.Menus
         public static void Register()
         {
             HudHeaderText = new HeaderSetting(
+                id: Plugin.Instance.Config.SettingsMenuId,
                 name: Plugin.Instance.Translation.HeaderText
             );
 
@@ -21,6 +22,7 @@ namespace CustomHint.Menus
                 secondOption: Plugin.Instance.Translation.ButtonDisable,
                 defaultIsSecond: false,
                 hintDescription: Plugin.Instance.Translation.ButtonHint,
+                header: HudHeaderText,
                 onChanged: (player, setting) =>
                 {
                     bool hudEnabled = (setting as TwoButtonsSetting)?.IsFirst ?? true;
@@ -45,7 +47,11 @@ namespace CustomHint.Menus
         public static void Unregister()
         {
             if (ShowHudSetting != null)
-                SettingBase.Unregister(player => true, new[] { ShowHudSetting });
+            {
+                SettingBase.Unregister(settings: new SettingBase[] { HudHeaderText, ShowHudSetting });
+                ShowHudSetting = null;
+                HudHeaderText = null;
+            }
         }
 
         public static bool IsHudEnabled(Player player) =>

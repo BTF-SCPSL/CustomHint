@@ -4,7 +4,6 @@ using CustomHint.Handlers;
 using CustomHint.Menus;
 using CustomHint.Methods;
 using Exiled.API.Features;
-using MEC;
 using System;
 
 namespace CustomHint
@@ -20,8 +19,8 @@ namespace CustomHint
 
         public override string Name => "CustomHint";
         public override string Author => "Narin & BTF Team";
-        public override Version Version => new Version(1, 6, 5);
-        public override Version RequiredExiledVersion => new Version(9, 8, 0);
+        public override Version Version => new Version(1, 7, 0);
+        public override Version RequiredExiledVersion => new Version(10, 0, 0);
 
         public override void OnEnabled()
         {
@@ -53,7 +52,7 @@ namespace CustomHint
             }
             else
             {
-                Log.Debug("Menu system skipped — HudSettings disabled.");
+                Log.Debug("Menu system skipped, HudSettings disabled.");
             }
 
             base.OnEnabled();
@@ -66,7 +65,10 @@ namespace CustomHint
             Exiled.Events.Handlers.Server.RoundEnded -= RoundEvents.OnRoundEnded;
             Exiled.Events.Handlers.Player.Verified -= PlayerHandlers.OnPlayerVerified;
 
-            Timing.KillCoroutines(Hints.CurrentHint);
+            Hints.StopHintUpdater();
+            foreach (var player in Player.List)
+                Hints.RemoveHints(player);
+            ServerHUDSettings.Unregister();
 
             Instance = null;
             PlayerHandlers = null;
