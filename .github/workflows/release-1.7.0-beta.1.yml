@@ -1,0 +1,22 @@
+name: Attach CustomHint 1.7.0-beta.1 binaries
+on:
+  push:
+    tags: ['1.7.0-beta.1']
+permissions:
+  contents: write
+jobs:
+  upload:
+    if: github.repository == 'BTF-SCPSL/CustomHint'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify release files
+        run: |
+          echo '1a8c2db446e49081da59e6fde68ea89118d2bd23d86bedd8b82a39202e440f7b  dist/CustomHint.dll' | sha256sum -c -
+          echo '845be6554c71f4f5af48fe2a72a2691e9fc602f1c93ed49c4db9830eaec5a0c0  dist/dependencies.zip' | sha256sum -c -
+      - name: Attach files to the existing release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload 1.7.0-beta.1 dist/CustomHint.dll dist/dependencies.zip
